@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Галерия — Bobbi's Grooming</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* simple lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:50}
+    .lightbox img{max-width:90%;max-height:90%;border-radius:10px}
+    .lightbox.show{display:flex}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="index.html">
+        <div style="width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--gold),#f8d68a);color:#fff;font-weight:700;">🐾</div>
+        <div class="logo-text">Bobbi's Grooming</div>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Начало</a>
+        <a href="uslugi.html">Услуги</a>
+        <a href="galeria.html">Галерия</a>
+        <a href="kontakt.html">Контакти</a>
+        <a class="cta" href="tel:0898412165">Запиши час</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Галерия</h2>
+    <p class="lead">Някои от нашите доволни клиенти.</p>
+    <div class="gallery-grid">
+      <img src="images/493673213_122119459928801832_6977194853534722133_n.jpg" alt="gallery1" onclick="openLightbox(this.src)">
+      <img src="images/505520718_122128495646801832_7327178747407053158_n.jpg" alt="gallery2" onclick="openLightbox(this.src)">
+      <img src="images/557248188_122146934984801832_7994403995309326644_n.jpg" alt="gallery3" onclick="openLightbox(this.src)">
+    </div>
+  </main>
+
+  <div id="lb" class="lightbox" onclick="closeLightbox()"><img id="lbimg" src=""></div>
+
+  <footer>
+    <div class="container">
+      © 2025 Bobbi’s Grooming – Всички права запазени
+    </div>
+  </footer>
+
+<script>
+function openLightbox(src){document.getElementById('lbimg').src = src; document.getElementById('lb').classList.add('show');}
+function closeLightbox(){document.getElementById('lb').classList.remove('show');}
+</script>
+</body>
+</html>
